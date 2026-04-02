@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Colours</title>
+    <link rel="stylesheet" href="output.css">
+</head>
+<body class="h-screen">
+    <div class="flex justify-center items-center h-20 gap-4 text-center" id="input">
+        <div id="text" class="text-2xl">Select a color :- </div>
+        <input type="color" name="" id="select" class="w-20 h-3/4">
+        <div class="border rounded bg-blue-500 px-3" id="ok">OK</div>
+    </div>
+    <div id="print" class="flex justify-center items-center gap-4 my-2">
+        <div id="text1" class="text-2xl">Selected Colors :- </div>
+    </div>
+    <div id="array" class="grid grid-cols-4 gap-4 px-10"></div>
+</body>
+<script>
+document.querySelector("#ok").addEventListener("click",function(){
+    let array=document.querySelector("#array");
+    let div=document.createElement("div");
+    let select=document.querySelector("#select");
+    let color=select.value;
+    div.className="border border-white h-12 rounded";
+    div.style.backgroundColor=color;
+    div.addEventListener("click",function(){
+        document.body.style.backgroundColor = color;
+    });
+    array.appendChild(div);
+})
+</script>
+</html>

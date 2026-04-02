@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changing</title>
+    <link rel="stylesheet" href="output.css">
+</head>
+<body class="h-screen">
+    <div class="h-1/2 flex items-center justify-center" id="parent">
+        <div class="m-4 border rounded-3xl py-25 text-center w-50 bg-yellow-500" id="yellow">Yellow</div>
+        <div class="m-4 border rounded-3xl py-25 text-center w-50 bg-green-500" id="green">Green</div>
+        <div class="m-4 border rounded-3xl py-25 text-center w-50 bg-red-500" id="red">Red</div>
+        <div class="m-4 border rounded-3xl py-25 text-center w-50 bg-blue-500" id="blue">Blue</div>
+        <div class="m-4 border rounded-3xl py-25 text-center w-50 bg-orange-500" id="orange">Orange</div>
+    </div>
+    <div class="flex justify-center text-4xl" id="text">
+        Select any of the color to change the color of background
+    </div>
+</body>
+<script>
+    let a=document.querySelector("#parent").children;
+    let arr=[...a];
+    let body=document.querySelector("body");
+    arr.forEach(function (button){
+        button.addEventListener("click",function(){
+            body.style.backgroundColor=button.textContent;
+        })
+    })
+</script>
+</html>

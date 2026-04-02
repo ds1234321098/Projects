@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the number</title>
+    <link rel="stylesheet" href="output.css">
+</head>
+<body class="h-screen flex justify-center bg-yellow-500 items-center">
+    <div class="border bg-green-500 flex flex-col justify-center items-center rounded w-1/2 border-white outline outline-[5px] outline-white outline-offset-3" id="game">
+        <div class="text-red-500 my-2 text-4xl">GUESS THE NUMBER GAME</div>
+        <hr class="w-3/4 border-1 my-2">
+        <div id="form" class="w-full flex items-center justify-center gap-4 px-4 my-2">
+            <input type="number" id="guess" class="border text-center rounded w-1/2 py-2" placeholder="Enter a number">
+            <div id="submit" class="w-1/2 py-2 bg-blue-500 text-white rounded text-center">
+                SUBMIT
+            </div>
+        </div>
+        <div id="previous" class="my-2 flex w-full">
+            <div id="text" class="w-1/2 text-right">Your Previous Guesses :- </div>
+            <div id="pvguess" class="w-1/2 px-2 text-red-500"></div>
+        </div>
+        <div class="my-2 flex w-full" id="leftsection">
+            <div id="lefttext" class="w-1/2 text-right">Left Guesses are :- </div>
+            <div id="left" class="w-1/2 px-2 text-red-500">10</div>
+        </div>
+        <div id="result" class="text-red-500">Result is :-</div>
+    </div>
+</body>
+<script>
+    let arr=[];
+    let random=parseInt(Math.random()*100 + 1);
+    console.log(random);
+    let trials=parseInt(document.querySelector("#left").innerText);
+    let submit=document.querySelector("#submit");
+    submit.addEventListener("click",function(){
+        let guess=parseInt(document.querySelector("#guess").value);
+        if (!trials)
+        {
+            document.querySelector("#result").innerText="YOU LOSE";
+            return;
+        }
+        if (guess===random)
+        {
+            let result=document.querySelector("#result");
+            result.className="text-blue-500";
+            result.innerText="YOU WON";
+            return;
+        }
+        trials--;
+        arr.push(guess);
+        document.querySelector("#left").innerText=trials;
+        let str="";
+        arr.forEach(function(val){
+            str=str+" "+val;
+        })
+        document.querySelector("#pvguess").innerText=str;
+    })
+</script>
+</html>
